@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     strategy:
       matrix:
         python-version: ["3.10", "3.11"]
@@ -19,6 +21,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install deps
         run: |
-          pip install pytest diskcache loguru python-dotenv tenacity httpx
+          pip install pytest diskcache loguru python-dotenv tenacity httpx datasets
       - name: Run tests
         run: pytest tests/ -v --tb=short
